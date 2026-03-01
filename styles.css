@@ -1,0 +1,78 @@
+.chat-p-container { display: flex; flex-direction: column; gap: 15px; padding: 10px 15px; position: relative; }
+.chat-p-list { display: flex; flex-direction: column; gap: 16px; max-height: 600px; overflow: auto;}
+
+/* 顶部悬浮管理条 */
+.chat-selection-toolbar { 
+    position: sticky; top: 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center; 
+    padding: 10px 16px; margin-bottom: 10px;
+    background: var(--background-primary-alt); 
+    border-radius: 20px; border: 1px solid var(--interactive-accent); 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.chat-selection-btns { display: flex; gap: 8px; }
+
+.chat-modal-textarea {
+    width: 400px;
+    height: 150px;
+}
+
+/* 聊天行布局：确保气泡在两侧 */
+.chat-item-row { display: flex; align-items: center; gap: 12px; width: 100%; }
+.row-user { flex-direction: row-reverse; } /* 我方：气泡在右，选择框在左 */
+.row-bot { flex-direction: row; }         /* 对方：气泡在左，选择框在右 */
+
+/* 选择框样式：平时隐藏，有选中时显现 */
+.chat-selector { 
+    width: 18px; height: 18px; cursor: pointer; accent-color: var(--interactive-accent); 
+    opacity: 0; transition: opacity 0.2s;
+}
+.chat-item-row:hover .chat-selector, .chat-selector:checked { opacity: 0.6; }
+
+/* 气泡 */
+.chat-p-bubble { 
+    padding: 10px 16px; border-radius: 16px; max-width: 75%; font-size: 14.5px; line-height: 1.5; cursor: pointer; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: all 0.2s ease;
+}
+.chat-user { background-color: var(--interactive-accent); color: var(--text-on-accent); border-bottom-right-radius: 2px; }
+.chat-bot { background-color: var(--background-secondary-alt); color: var(--text-normal); border: 1px solid var(--background-modifier-border); border-bottom-left-radius: 2px; }
+
+/* 选中状态：添加边框和阴影 */
+.chat-p-bubble.selected {
+    border: 2px solid var(--interactive-accent) !important;
+    box-shadow: 0 0 0 3px rgba(94, 124, 224, 0.2), 0 2px 8px rgba(0,0,0,0.12);
+}
+.chat-user.selected {
+    border-bottom-right-radius: 2px;
+    background-color: var(--interactive-accent);
+}
+.chat-bot.selected {
+    border: 2px solid var(--interactive-accent) !important;
+    background-color: var(--background-secondary);
+}
+
+
+/* 分离式输入栏 */
+.chat-p-footer-split { 
+    display: flex; align-items: flex-start; gap: 12px; 
+    padding-top: 20px; border-top: 1px solid var(--background-modifier-border); 
+}
+
+.chat-p-input { 
+    flex-grow: 1; resize: none; overflow: hidden; min-height: 42px; 
+    padding: 10px 15px; border-radius: 21px; 
+    border: 1px solid var(--background-modifier-border); background: var(--background-primary); 
+    font-size: 14px; outline: none; 
+}
+
+/* 统一胶囊按钮 */
+.chat-btn-style { 
+    height: 42px; padding: 0 20px; border-radius: 21px; 
+    font-size: 13px; font-weight: 600; cursor: pointer; border: none; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); flex-shrink: 0;
+}
+.btn-u { background-color: var(--interactive-accent) !important; color: var(--text-on-accent) !important; }
+.btn-b { background-color: var(--background-secondary); color: var(--text-muted); border: 1px solid var(--background-modifier-border) !important; }
+
+.mod-error { background: #e53935 !important; color: white !important; }
+

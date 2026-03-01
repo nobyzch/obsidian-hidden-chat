@@ -1,0 +1,10 @@
+{
+	"id": "obsidian-hidden-chat",
+	"name": "Hidden ChatView",
+	"version": "1.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "提供一个在编辑模式下完全隐藏内容的极简聊天界面渲染器。",
+	"author": "google ai",
+	"authorUrl": "https://your-website.com",
+	"isDesktopOnly": false
+}
